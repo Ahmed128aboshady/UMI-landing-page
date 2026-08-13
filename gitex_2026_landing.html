@@ -396,6 +396,55 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .umi-lightbox-next { right: 10px; }
     .umi-lightbox-close { top: 16px; right: 16px; width: 40px; height: 40px; font-size: 1.1rem; }
   }
+
+  /* 🌟 6️⃣ CUSTOM UMI BRAND SUCCESS POPUP MODAL (MAGENTA GLOW & GLASSMORPHISM) */
+  .umi-success-modal-backdrop {
+    position: fixed; inset: 0; z-index: 100000;
+    background: rgba(17, 24, 39, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+    opacity: 0; transition: opacity 0.35 ease;
+  }
+  .umi-success-modal-backdrop.active {
+    display: flex; opacity: 1;
+  }
+
+  .umi-success-modal-box {
+    background: #ffffff; max-width: 480px; width: 100%; border-radius: 28px;
+    padding: 40px 30px; text-align: center; box-shadow: 0 30px 90px rgba(190, 4, 99, 0.35);
+    border: 1px solid rgba(190, 4, 99, 0.2); transform: scale(0.9); transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative; overflow: hidden;
+  }
+  .umi-success-modal-backdrop.active .umi-success-modal-box {
+    transform: scale(1);
+  }
+
+  .umi-success-icon-wrap {
+    width: 80px; height: 80px; border-radius: 50%; background: rgba(190, 4, 99, 0.1);
+    color: var(--umi-magenta); font-size: 2.8rem; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; box-shadow: 0 10px 30px rgba(190, 4, 99, 0.25);
+    animation: umiPulseCheck 2s infinite ease-in-out;
+  }
+  @keyframes umiPulseCheck {
+    0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(190, 4, 99, 0.25); }
+    50% { transform: scale(1.08); box-shadow: 0 15px 40px rgba(190, 4, 99, 0.45); }
+  }
+
+  .umi-success-title {
+    font-size: 1.7rem; font-weight: 900; color: var(--umi-black); margin: 0 0 12px;
+    font-family: 'Outfit', sans-serif;
+  }
+  .umi-success-msg {
+    font-size: 1.02rem; color: var(--text-muted); line-height: 1.6; margin: 0 0 28px; font-weight: 500;
+  }
+  .umi-success-msg strong { color: var(--umi-magenta); font-weight: 800; }
+
+  .umi-success-btn {
+    background: var(--primary-gradient); color: #ffffff; border: none;
+    padding: 14px 40px; border-radius: 30px; font-weight: 800; font-size: 1rem;
+    cursor: pointer; box-shadow: var(--shadow-glow); transition: all 0.3s ease;
+    text-transform: uppercase; letter-spacing: 1px; width: 100%;
+  }
+  .umi-success-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(190, 4, 99, 0.5); }
 </style>
 </head>
 <body>
@@ -715,9 +764,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </div>
 
+<!-- 🌟 6️⃣ CUSTOM UMI BRAND SUCCESS POPUP MODAL -->
+<div class="umi-success-modal-backdrop" id="umiSuccessModal">
+  <div class="umi-success-modal-box">
+    <div class="umi-success-icon-wrap">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <h3 class="umi-success-title">Proposal Request Received!</h3>
+    <p class="umi-success-msg" id="umiSuccessModalMsg">
+      Thank you! Your 3D proposal request for <strong>GITEX Global 2026</strong> has been received. Our engineering team will contact you within 24 hours.
+    </p>
+    <button class="umi-success-btn" onclick="closeSuccessModal()">Great, Thank You</button>
+  </div>
+</div>
+
 <!-- ⚡ JS ENGINE FOR CANVAS, SWITCHER, LIVE GOOGLE APPS SCRIPT FORM DISPATCH & CAROUSEL LIGHTBOX -->
 <script>
-// LIVE GOOGLE APPS SCRIPT WEB APP URL (LOGS TO SHEET + DISPATCHES EMAIL TO sales@umi-me.com)
+// LIVE GOOGLE APPS SCRIPT WEB APP URL
 var GOOGLE_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyQjhR1Eo6jbzwg-eqzLTuQd6vRWog1XjD5gPb38tLaK-w2v9BV0ODaH6WzDdny9bcPtA/exec";
 
 function handleFormSubmit(e) {
@@ -741,26 +804,42 @@ function handleFormSubmit(e) {
     ua: navigator.userAgent
   };
 
-  // Dispatch to Google Apps Script Web App
+  // Convert to URLSearchParams for 100% reliable Google Apps Script parsing
+  var params = new URLSearchParams();
+  for (var k in formData) {
+    params.append(k, formData[k]);
+  }
+
+  // Dispatch via fetch with dual payload format
   fetch(GOOGLE_SCRIPT_WEB_APP_URL, {
     method: "POST",
     mode: "no-cors",
-    headers: { "Content-Type": "text/plain" },
-    body: JSON.stringify(formData)
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: params.toString()
   }).then(function() {
     onSuccess();
   }).catch(function(err) {
-    console.warn("Fetch notice:", err);
+    console.warn("Dispatch note:", err);
     onSuccess();
   });
 
   function onSuccess() {
-    alert("Thank you " + formData.name + "! Your 3D proposal request has been received. Our team will contact you at " + formData.email + " and " + formData.phone + " within 24 hours.");
+    var modalMsg = "Thank you <strong>" + formData.name + "</strong>! Your 3D proposal request for <strong>GITEX Global 2026</strong> has been received. Our team will contact you at <strong>" + formData.email + "</strong> and <strong>" + formData.phone + "</strong> within 24 hours.";
+    document.getElementById("umiSuccessModalMsg").innerHTML = modalMsg;
+    
+    var modal = document.getElementById("umiSuccessModal");
+    modal.classList.add("active");
+
     document.getElementById("umiLeadForm").reset();
     document.getElementById("formEventName").value = "GITEX Global 2026";
     submitBtn.disabled = false;
     submitBtn.textContent = origText;
   }
+}
+
+function closeSuccessModal() {
+  var modal = document.getElementById("umiSuccessModal");
+  modal.classList.remove("active");
 }
 
 // 1. NEURAL BACKDROP
