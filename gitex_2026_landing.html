@@ -41,7 +41,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     margin: 0; padding: 0;
     overflow-x: hidden !important;
     width: 100% !important; max-width: 100% !important;
-    background: var(--bg-main) !important; color: var(--text-dark) !important;
+    background-color: #ffffff !important; color: var(--text-dark) !important;
     font-family: 'Inter', 'Outfit', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
@@ -49,12 +49,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   *, *::before, *::after { box-sizing: border-box !important; }
 
-  /* 🌌 CUSTOM BACKGROUND IMAGE OVERLAY */
+  /* 🌌 VISIBLE HIGH-TECH BACKGROUND PATTERN OVERLAY */
   .umi-custom-bg-layer {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
     background-image: url('assets/bg/site_bg.jpg');
-    background-repeat: repeat; background-size: cover; background-position: center;
-    opacity: 0.035; mix-blend-mode: multiply;
+    background-repeat: repeat; background-size: 380px auto; background-position: center top;
+    opacity: 0.18; mix-blend-mode: multiply; filter: contrast(1.1);
   }
 
   /* ⚡ LIGHT NEURAL BACKDROP */
@@ -62,11 +62,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35;
   }
 
-  /* 🌌 1️⃣ HERO SECTION (100% MOBILE RESPONSIVE) */
+  /* 🌌 1️⃣ HERO SECTION (100% MOBILE RESPONSIVE WITH PATTERN VISIBILITY) */
   .umi-hero-sec {
     position: relative; z-index: 2;
     min-height: 100vh; width: 100%;
-    padding: 50px 20px 60px !important; background: #ffffff;
+    padding: 50px 20px 60px !important;
+    background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(6px);
     display: flex; align-items: center;
   }
 
@@ -178,10 +179,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .umi-thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* 🌌 2️⃣ SECTION 2 (EXPANDED PORTFOLIO GALLERY - 14+ REAL STANDS) */
+  /* 🌌 2️⃣ SECTION 2 (EXPANDED PORTFOLIO GALLERY - CLICKABLE LIGHTBOX) */
   .umi-portfolio-sec {
     position: relative; z-index: 3; padding: 90px 20px !important;
-    background: #ffffff; width: 100%;
+    background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(6px); width: 100%;
   }
   @media (max-width: 768px) {
     .umi-portfolio-sec { padding: 50px 16px !important; }
@@ -243,7 +244,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* 🌌 3️⃣ SECTION 3 (ENGINEERING CAPABILITIES) */
   .umi-sec2 {
     position: relative; z-index: 3; padding: 80px 20px !important;
-    background: var(--bg-sec); width: 100%;
+    background: rgba(250, 248, 251, 0.92); backdrop-filter: blur(6px); width: 100%;
   }
 
   .umi-features-grid {
@@ -269,7 +270,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* 🌌 4️⃣ SECTION 4 (100% ENGLISH CLEAN FORM) */
   .umi-form-sec {
     position: relative; z-index: 3; padding: 80px 20px !important;
-    background: #ffffff; width: 100%;
+    background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(6px); width: 100%;
   }
   @media (max-width: 768px) {
     .umi-form-sec { padding: 50px 16px !important; }
@@ -277,7 +278,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   .umi-form-container {
     max-width: 1100px; margin: 0 auto;
-    background: linear-gradient(135deg, rgba(253, 242, 248, 0.95) 0%, rgba(250, 248, 251, 0.95) 100%);
+    background: linear-gradient(135deg, rgba(253, 242, 248, 0.96) 0%, rgba(250, 248, 251, 0.96) 100%);
     border: 1px solid var(--glass-border); border-radius: 28px;
     padding: 45px 35px; box-shadow: 0 25px 70px rgba(190, 4, 99, 0.08);
     display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center;
@@ -390,7 +391,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body>
 
-<!-- 🌌 CUSTOM BACKGROUND IMAGE LAYER -->
+<!-- 🌌 VISIBLE CUSTOM BACKGROUND IMAGE LAYER -->
 <div class="umi-custom-bg-layer"></div>
 
 <!-- ⚡ LIGHT NEURAL BACKDROP -->
