@@ -49,6 +49,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   *, *::before, *::after { box-sizing: border-box !important; }
 
+  /* 🌌 CUSTOM BACKGROUND IMAGE OVERLAY */
+  .umi-custom-bg-layer {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url('assets/bg/site_bg.jpg');
+    background-repeat: repeat; background-size: cover; background-position: center;
+    opacity: 0.035; mix-blend-mode: multiply;
+  }
+
   /* ⚡ LIGHT NEURAL BACKDROP */
   #umiSpaceCanvas {
     position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35;
@@ -142,7 +150,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .umi-4k-main-frame {
     position: relative; width: 100%; height: 480px; border-radius: 24px; overflow: hidden;
     box-shadow: 0 20px 50px rgba(190, 4, 99, 0.12); border: 1px solid var(--glass-border);
-    background: #fbf8fa; transition: transform 0.1s ease-out;
+    background: #fbf8fa; transition: transform 0.1s ease-out; cursor: pointer;
   }
   @media (max-width: 768px) {
     .umi-4k-main-frame { height: 290px !important; border-radius: 18px !important; }
@@ -170,7 +178,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .umi-thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* 🌌 2️⃣ SECTION 2 (REAL GITEX EXECUTED STANDS PORTFOLIO GALLERY) */
+  /* 🌌 2️⃣ SECTION 2 (EXPANDED PORTFOLIO GALLERY - 14+ REAL STANDS) */
   .umi-portfolio-sec {
     position: relative; z-index: 3; padding: 90px 20px !important;
     background: #ffffff; width: 100%;
@@ -258,7 +266,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .umi-feature-h3 { font-size: 1.25rem; font-weight: 800; margin: 0 0 10px; color: var(--umi-black); }
   .umi-feature-p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.65; margin: 0; }
 
-  /* 🌌 4️⃣ SECTION 4 (PURE CLEAN FORM - 100% ENGLISH DROPDOWN OPTIONS) */
+  /* 🌌 4️⃣ SECTION 4 (100% ENGLISH CLEAN FORM) */
   .umi-form-sec {
     position: relative; z-index: 3; padding: 80px 20px !important;
     background: #ffffff; width: 100%;
@@ -322,9 +330,68 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width: 600px) {
     .umi-form-grid-2 { grid-template-columns: 1fr; }
   }
+
+  /* 🖼️ 5️⃣ HIGH-TECH LIGHTBOX POPUP MODAL CAROUSEL */
+  .umi-lightbox-modal {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(11, 15, 25, 0.94); backdrop-filter: blur(16px);
+    display: none; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+  .umi-lightbox-modal.active {
+    display: flex; opacity: 1;
+  }
+
+  .umi-lightbox-content {
+    position: relative; max-width: 92vw; max-height: 88vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+
+  .umi-lightbox-img {
+    max-width: 100%; max-height: 78vh; object-fit: contain;
+    border-radius: 16px; box-shadow: 0 25px 80px rgba(0,0,0,0.8);
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .umi-lightbox-caption {
+    margin-top: 16px; color: #ffffff; font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem; font-weight: 700; letter-spacing: 1px; text-align: center;
+    background: rgba(190, 4, 99, 0.85); padding: 8px 24px; border-radius: 30px;
+    box-shadow: 0 8px 25px rgba(190, 4, 99, 0.4);
+  }
+
+  .umi-lightbox-close {
+    position: absolute; top: 24px; right: 28px; z-index: 10000;
+    width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.12);
+    color: #ffffff; font-size: 1.4rem; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease;
+  }
+  .umi-lightbox-close:hover { background: var(--umi-magenta); transform: scale(1.1); }
+
+  .umi-lightbox-nav {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 10000;
+    width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.12);
+    color: #ffffff; font-size: 1.5rem; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease;
+    user-select: none;
+  }
+  .umi-lightbox-nav:hover { background: var(--umi-magenta); transform: translateY(-50%) scale(1.1); }
+  .umi-lightbox-prev { left: 24px; }
+  .umi-lightbox-next { right: 24px; }
+
+  @media (max-width: 768px) {
+    .umi-lightbox-nav { width: 42px; height: 42px; font-size: 1.1rem; }
+    .umi-lightbox-prev { left: 10px; }
+    .umi-lightbox-next { right: 10px; }
+    .umi-lightbox-close { top: 16px; right: 16px; width: 40px; height: 40px; font-size: 1.1rem; }
+  }
 </style>
 </head>
 <body>
+
+<!-- 🌌 CUSTOM BACKGROUND IMAGE LAYER -->
+<div class="umi-custom-bg-layer"></div>
 
 <!-- ⚡ LIGHT NEURAL BACKDROP -->
 <canvas id="umiSpaceCanvas"></canvas>
@@ -373,7 +440,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <!-- RIGHT 4K SHOWCASE -->
     <div class="umi-hero-visual-wrap" id="showcase">
-      <div class="umi-4k-main-frame" id="umi4kFrame">
+      <div class="umi-4k-main-frame" id="umi4kFrame" onclick="openLightboxBySrc('assets/dh_hero/hero_4k.jpg')">
         <img src="assets/dh_hero/hero_4k.jpg" alt="Dubai Health GITEX Stand 4K Render" class="umi-4k-img" id="umiMainImg">
       </div>
 
@@ -394,64 +461,116 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </section>
 
-<!-- 🌌 2️⃣ SECTION 2 (REAL GITEX EXECUTED STANDS PORTFOLIO) -->
+<!-- 🌌 2️⃣ SECTION 2 (EXPANDED REAL EXECUTED STANDS PORTFOLIO GALLERY - CLICKABLE LIGHTBOX) -->
 <section class="umi-portfolio-sec">
   <div class="umi-sec-header">
     <span class="umi-sec-subtitle">Real Proven Portfolio</span>
     <h2 class="umi-sec-title">Our Executed Stands at GITEX Global</h2>
     <p class="umi-sec-desc">
-      Explore a collection of custom double-decker, curved LED, and luxury exhibition stands engineered and built on-site by UMI Group at DWTC.
+      Explore our collection of custom double-decker, curved LED, and luxury exhibition stands. Click on any photo to open full-screen carousel preview!
     </p>
   </div>
 
-  <div class="umi-portfolio-grid">
-    <div class="umi-portfolio-card" onclick="switchMainImg('assets/gitex2025/gitex2025_1.jpg', null)">
-      <img src="assets/gitex2025/gitex2025_1.jpg" alt="GITEX Stand 1">
+  <div class="umi-portfolio-grid" id="umiGalleryGrid">
+    
+    <!-- NEW GALLERY PHOTOS -->
+    <div class="umi-portfolio-card" onclick="openLightbox(0)">
+      <img src="assets/gallery/gallery_1.jpg" alt="Executed Stand 1">
       <div class="umi-portfolio-overlay">
         <span class="umi-portfolio-badge">GITEX EXECUTED</span>
-        <h4 class="umi-portfolio-title">Interactive Technology Stand</h4>
+        <h4 class="umi-portfolio-title">Custom Technology Pavilion</h4>
       </div>
     </div>
 
-    <div class="umi-portfolio-card" onclick="switchMainImg('assets/gitex2025/gitex2025_2.jpg', null)">
-      <img src="assets/gitex2025/gitex2025_2.jpg" alt="GITEX Stand 2">
+    <div class="umi-portfolio-card" onclick="openLightbox(1)">
+      <img src="assets/gallery/gallery_2.jpg" alt="Executed Stand 2">
       <div class="umi-portfolio-overlay">
         <span class="umi-portfolio-badge">GITEX EXECUTED</span>
         <h4 class="umi-portfolio-title">Curved LED Architecture</h4>
       </div>
     </div>
 
-    <div class="umi-portfolio-card" onclick="switchMainImg('assets/gitex2025/gitex2025_3.jpg', null)">
-      <img src="assets/gitex2025/gitex2025_3.jpg" alt="GITEX Stand 3">
+    <div class="umi-portfolio-card" onclick="openLightbox(2)">
+      <img src="assets/gallery/gallery_3.jpg" alt="Executed Stand 3">
       <div class="umi-portfolio-overlay">
         <span class="umi-portfolio-badge">GITEX EXECUTED</span>
-        <h4 class="umi-portfolio-title">Double Decker Pavilion</h4>
+        <h4 class="umi-portfolio-title">Double Decker Luxury Stand</h4>
       </div>
     </div>
 
-    <div class="umi-portfolio-card" onclick="switchMainImg('assets/gitex2025/gitex2025_4.jpg', null)">
-      <img src="assets/gitex2025/gitex2025_4.jpg" alt="GITEX Stand 4">
+    <div class="umi-portfolio-card" onclick="openLightbox(3)">
+      <img src="assets/gallery/gallery_4.jpg" alt="Executed Stand 4">
       <div class="umi-portfolio-overlay">
         <span class="umi-portfolio-badge">GITEX EXECUTED</span>
-        <h4 class="umi-portfolio-title">Government & Health Stand</h4>
+        <h4 class="umi-portfolio-title">Government Innovation Hub</h4>
       </div>
     </div>
 
-    <div class="umi-portfolio-card" onclick="switchMainImg('assets/gitex2025/gitex2025_5.jpg', null)">
-      <img src="assets/gitex2025/gitex2025_5.jpg" alt="GITEX Stand 5">
+    <div class="umi-portfolio-card" onclick="openLightbox(4)">
+      <img src="assets/gallery/gallery_5.jpg" alt="Executed Stand 5">
       <div class="umi-portfolio-overlay">
         <span class="umi-portfolio-badge">GITEX EXECUTED</span>
         <h4 class="umi-portfolio-title">Custom Woodwork Structure</h4>
       </div>
     </div>
 
-    <div class="umi-portfolio-card" onclick="switchMainImg('assets/gitex2025/gitex2025_6.jpg', null)">
-      <img src="assets/gitex2025/gitex2025_6.jpg" alt="GITEX Stand 6">
+    <div class="umi-portfolio-card" onclick="openLightbox(5)">
+      <img src="assets/gallery/gallery_6.jpg" alt="Executed Stand 6">
+      <div class="umi-portfolio-overlay">
+        <span class="umi-portfolio-badge">GITEX EXECUTED</span>
+        <h4 class="umi-portfolio-title">Interactive Display Wall</h4>
+      </div>
+    </div>
+
+    <div class="umi-portfolio-card" onclick="openLightbox(6)">
+      <img src="assets/gallery/gallery_7.jpg" alt="Executed Stand 7">
+      <div class="umi-portfolio-overlay">
+        <span class="umi-portfolio-badge">GITEX EXECUTED</span>
+        <h4 class="umi-portfolio-title">Modern Metallic Pavilion</h4>
+      </div>
+    </div>
+
+    <div class="umi-portfolio-card" onclick="openLightbox(7)">
+      <img src="assets/gallery/gallery_8.jpg" alt="Executed Stand 8">
       <div class="umi-portfolio-overlay">
         <span class="umi-portfolio-badge">GITEX EXECUTED</span>
         <h4 class="umi-portfolio-title">High-Tech Branding Hub</h4>
       </div>
     </div>
+
+    <!-- PREVIOUS GITEX PHOTOS -->
+    <div class="umi-portfolio-card" onclick="openLightbox(8)">
+      <img src="assets/gitex2025/gitex2025_1.jpg" alt="GITEX Stand 1">
+      <div class="umi-portfolio-overlay">
+        <span class="umi-portfolio-badge">GITEX EXECUTED</span>
+        <h4 class="umi-portfolio-title">Interactive Tech Stand</h4>
+      </div>
+    </div>
+
+    <div class="umi-portfolio-card" onclick="openLightbox(9)">
+      <img src="assets/gitex2025/gitex2025_2.jpg" alt="GITEX Stand 2">
+      <div class="umi-portfolio-overlay">
+        <span class="umi-portfolio-badge">GITEX EXECUTED</span>
+        <h4 class="umi-portfolio-title">Curved Wall Display</h4>
+      </div>
+    </div>
+
+    <div class="umi-portfolio-card" onclick="openLightbox(10)">
+      <img src="assets/gitex2025/gitex2025_3.jpg" alt="GITEX Stand 3">
+      <div class="umi-portfolio-overlay">
+        <span class="umi-portfolio-badge">GITEX EXECUTED</span>
+        <h4 class="umi-portfolio-title">Executive VIP Lounge Stand</h4>
+      </div>
+    </div>
+
+    <div class="umi-portfolio-card" onclick="openLightbox(11)">
+      <img src="assets/gitex2025/gitex2025_4.jpg" alt="GITEX Stand 4">
+      <div class="umi-portfolio-overlay">
+        <span class="umi-portfolio-badge">GITEX EXECUTED</span>
+        <h4 class="umi-portfolio-title">Health Sector Exhibition Stand</h4>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -577,7 +696,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </section>
 
-<!-- ⚡ NEURAL CANVAS & TOUCH SWITCHER JS -->
+<!-- 🖼️ 5️⃣ HIGH-TECH LIGHTBOX POPUP MODAL CAROUSEL -->
+<div class="umi-lightbox-modal" id="umiLightboxModal">
+  <div class="umi-lightbox-close" onclick="closeLightbox()">&times;</div>
+  <div class="umi-lightbox-nav umi-lightbox-prev" onclick="prevLightbox()">&lsaquo;</div>
+  <div class="umi-lightbox-nav umi-lightbox-next" onclick="nextLightbox()">&rsaquo;</div>
+  
+  <div class="umi-lightbox-content" onclick="event.stopPropagation()">
+    <img src="" alt="Exhibition Stand Full Preview" class="umi-lightbox-img" id="umiLightboxImg">
+    <div class="umi-lightbox-caption" id="umiLightboxCaption">Photo 1 of 12</div>
+  </div>
+</div>
+
+<!-- ⚡ JS ENGINE FOR CANVAS, SWITCHER & CAROUSEL LIGHTBOX -->
 <script>
 // 1. NEURAL BACKDROP
 (function initSpaceCanvas() {
@@ -649,6 +780,108 @@ function switchMainImg(src, btn) {
   btns.forEach(function(b) { b.classList.remove("active"); });
   if (btn) btn.classList.add("active");
 }
+
+// 3. LIGHTBOX CAROUSEL SYSTEM
+var galleryItems = [
+  { src: "assets/gallery/gallery_1.jpg", title: "Custom Technology Pavilion — GITEX Executed Stand" },
+  { src: "assets/gallery/gallery_2.jpg", title: "Curved LED Architecture — DWTC Executed Stand" },
+  { src: "assets/gallery/gallery_3.jpg", title: "Double Decker Luxury Stand — DWTC Pavilion" },
+  { src: "assets/gallery/gallery_4.jpg", title: "Government Innovation Hub — Custom Built Stand" },
+  { src: "assets/gallery/gallery_5.jpg", title: "Custom Woodwork Structure — DWTC Stand" },
+  { src: "assets/gallery/gallery_6.jpg", title: "Interactive Display Wall — GITEX Executed Stand" },
+  { src: "assets/gallery/gallery_7.jpg", title: "Modern Metallic Pavilion — DWTC Stand" },
+  { src: "assets/gallery/gallery_8.jpg", title: "High-Tech Branding Hub — Executed Stand" },
+  { src: "assets/gitex2025/gitex2025_1.jpg", title: "Interactive Tech Stand — GITEX 2025" },
+  { src: "assets/gitex2025/gitex2025_2.jpg", title: "Curved Wall Display — GITEX 2025" },
+  { src: "assets/gitex2025/gitex2025_3.jpg", title: "Executive VIP Lounge Stand — GITEX 2025" },
+  { src: "assets/gitex2025/gitex2025_4.jpg", title: "Health Sector Stand — GITEX 2025" },
+  { src: "assets/dh_hero/hero_4k.jpg", title: "Dubai Health Stand — Front 4K View Render" },
+  { src: "assets/dh_hero/stand_right_4k.jpg", title: "Dubai Health Stand — Side Perspective Render" },
+  { src: "assets/dh_hero/hero_alt1.jpg", title: "Dubai Health Stand — Alternate Architectural Render" }
+];
+
+var currentIndex = 0;
+
+function openLightbox(index) {
+  currentIndex = index;
+  updateLightbox();
+  var modal = document.getElementById("umiLightboxModal");
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function openLightboxBySrc(src) {
+  var foundIdx = galleryItems.findIndex(function(item) { return item.src === src; });
+  if (foundIdx !== -1) {
+    openLightbox(foundIdx);
+  } else {
+    openLightbox(0);
+  }
+}
+
+function closeLightbox() {
+  var modal = document.getElementById("umiLightboxModal");
+  modal.classList.remove("active");
+  document.body.style.overflow = "auto";
+}
+
+function nextLightbox() {
+  currentIndex = (currentIndex + 1) % galleryItems.length;
+  updateLightbox();
+}
+
+function prevLightbox() {
+  currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+  updateLightbox();
+}
+
+function updateLightbox() {
+  var img = document.getElementById("umiLightboxImg");
+  var caption = document.getElementById("umiLightboxCaption");
+  
+  img.style.opacity = "0.3";
+  img.style.transform = "scale(0.96)";
+  
+  setTimeout(function() {
+    img.src = galleryItems[currentIndex].src;
+    caption.textContent = (currentIndex + 1) + " / " + galleryItems.length + " — " + galleryItems[currentIndex].title;
+    img.style.opacity = "1";
+    img.style.transform = "scale(1)";
+  }, 150);
+}
+
+// KEYBOARD NAVIGATION
+window.addEventListener("keydown", function(e) {
+  var modal = document.getElementById("umiLightboxModal");
+  if (!modal.classList.contains("active")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowRight") nextLightbox();
+  if (e.key === "ArrowLeft") prevLightbox();
+});
+
+// TOUCH SWIPE NAVIGATION FOR MOBILE SMARTPHONES
+(function initTouchSwipe() {
+  var modal = document.getElementById("umiLightboxModal");
+  var touchStartX = 0;
+  var touchEndX = 0;
+
+  modal.addEventListener("touchstart", function(e) {
+    touchStartX = e.changedTouches[0].screenX;
+  }, false);
+
+  modal.addEventListener("touchend", function(e) {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+  }, false);
+
+  function handleSwipe() {
+    var diff = touchEndX - touchStartX;
+    if (Math.abs(diff) > 40) {
+      if (diff < 0) nextLightbox();
+      else prevLightbox();
+    }
+  }
+})();
 </script>
 </body>
 </html>
