@@ -618,7 +618,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </section>
 
-<!-- 🌌 4️⃣ SECTION 4 (FORM INTEGRATED WITH GOOGLE APPS SCRIPT & EMAIL SALES@UMI-ME.COM) -->
+<!-- 🌌 4️⃣ SECTION 4 (FORM INTEGRATED WITH LIVE GOOGLE APPS SCRIPT WEB APP) -->
 <section class="umi-form-sec" id="proposal">
   <div class="umi-form-container">
     
@@ -638,7 +638,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </ul>
     </div>
 
-    <!-- RIGHT CLEAN FORM WITH GOOGLE APPS SCRIPT LEAD DISPATCH -->
+    <!-- RIGHT CLEAN FORM WITH LIVE GOOGLE APPS SCRIPT DISPATCH -->
     <form class="umi-proposal-form" id="umiLeadForm" onsubmit="handleFormSubmit(event)">
       
       <div class="umi-input-group">
@@ -715,10 +715,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </div>
 
-<!-- ⚡ JS ENGINE FOR CANVAS, SWITCHER, GOOGLE APPS SCRIPT FORM DISPATCH & CAROUSEL LIGHTBOX -->
+<!-- ⚡ JS ENGINE FOR CANVAS, SWITCHER, LIVE GOOGLE APPS SCRIPT FORM DISPATCH & CAROUSEL LIGHTBOX -->
 <script>
-// GOOGLE APPS SCRIPT WEB APP URL (UPDATED WITH INSTANT EMAIL DISPATCH)
-var GOOGLE_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz_REPLACE_WITH_YOUR_SCRIPT_ID/exec";
+// LIVE GOOGLE APPS SCRIPT WEB APP URL (LOGS TO SHEET + DISPATCHES EMAIL TO sales@umi-me.com)
+var GOOGLE_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxUrkhqhXz_FVrgPxkorSayGcqzM9tHNMIYaHUzmUR0ZOY3Zsi71Ge-D0OmcIDpyO4mfQ/exec";
 
 function handleFormSubmit(e) {
   e.preventDefault();
@@ -742,22 +742,17 @@ function handleFormSubmit(e) {
   };
 
   // Dispatch to Google Apps Script Web App
-  if (GOOGLE_SCRIPT_WEB_APP_URL && !GOOGLE_SCRIPT_WEB_APP_URL.includes("REPLACE_WITH")) {
-    fetch(GOOGLE_SCRIPT_WEB_APP_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify(formData)
-    }).then(function() {
-      onSuccess();
-    }).catch(function(err) {
-      console.warn("Fetch notice:", err);
-      onSuccess();
-    });
-  } else {
-    // If Web App URL is pending configuration, still provide immediate success feedback
-    setTimeout(onSuccess, 600);
-  }
+  fetch(GOOGLE_SCRIPT_WEB_APP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify(formData)
+  }).then(function() {
+    onSuccess();
+  }).catch(function(err) {
+    console.warn("Fetch notice:", err);
+    onSuccess();
+  });
 
   function onSuccess() {
     alert("Thank you " + formData.name + "! Your 3D proposal request has been received. Our team will contact you at " + formData.email + " and " + formData.phone + " within 24 hours.");
