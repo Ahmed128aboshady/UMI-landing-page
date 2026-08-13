@@ -325,6 +325,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     border-color: var(--umi-magenta); background: #ffffff; box-shadow: 0 0 0 3px rgba(190, 4, 99, 0.15);
   }
 
+  /* READONLY FIELD STYLING */
+  .umi-input-field[readonly] {
+    background: #f3ecf2 !important; color: #111827 !important;
+    font-weight: 800 !important; cursor: not-allowed !important;
+    border-color: rgba(190, 4, 99, 0.25) !important;
+  }
+
   .umi-form-grid-2 {
     display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
   }
@@ -609,7 +616,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </section>
 
-<!-- 🌌 4️⃣ SECTION 4 (100% ENGLISH CLEAN FORM WITH EMAIL, FACEBOOK, INSTAGRAM, LINKEDIN, GOOGLE) -->
+<!-- 🌌 4️⃣ SECTION 4 (FIXED READONLY EVENT NAME: GITEX Global 2026) -->
 <section class="umi-form-sec" id="proposal">
   <div class="umi-form-container">
     
@@ -629,7 +636,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </ul>
     </div>
 
-    <!-- RIGHT CLEAN FORM (100% ENGLISH DROPDOWN OPTIONS) -->
+    <!-- RIGHT CLEAN FORM (FIXED READONLY EVENT NAME) -->
     <form class="umi-proposal-form" onsubmit="event.preventDefault(); alert('Thank you! Your 3D proposal request has been received. Our team will contact you within 24 hours.');">
       
       <div class="umi-input-group">
@@ -655,10 +662,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <div class="umi-form-grid-2">
-        <!-- EDITABLE EXHIBITION EVENT NAME FIELD -->
+        <!-- 🔒 FIXED READONLY EXHIBITION EVENT NAME FIELD -->
         <div class="umi-input-group">
           <label class="umi-input-label">Exhibition Event Name *</label>
-          <input type="text" class="umi-input-field" placeholder="e.g. GITEX Global 2026" required>
+          <input type="text" class="umi-input-field" value="GITEX Global 2026" readonly required>
         </div>
 
         <div class="umi-input-group">
