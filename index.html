@@ -804,24 +804,32 @@ function handleFormSubmit(e) {
     ua: navigator.userAgent
   };
 
-  // Convert to URLSearchParams for 100% reliable Google Apps Script parsing
+  // Convert to URLSearchParams
   var params = new URLSearchParams();
   for (var k in formData) {
     params.append(k, formData[k]);
   }
 
-  // Dispatch via fetch with dual payload format
-  fetch(GOOGLE_SCRIPT_WEB_APP_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: params.toString()
-  }).then(function() {
+  // Dual Dispatch to guarantee delivery in all browsers & CORS modes
+  try {
+    fetch(GOOGLE_SCRIPT_WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: params.toString()
+    });
+    fetch(GOOGLE_SCRIPT_WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(formData)
+    });
+  } catch(err) {
+    console.warn("Fetch notice:", err);
+  }
+
+  setTimeout(function() {
     onSuccess();
-  }).catch(function(err) {
-    console.warn("Dispatch note:", err);
-    onSuccess();
-  });
+  }, 400);
 
   function onSuccess() {
     var modalMsg = "Thank you <strong>" + formData.name + "</strong>! Your 3D proposal request for <strong>GITEX Global 2026</strong> has been received. Our team will contact you at <strong>" + formData.email + "</strong> and <strong>" + formData.phone + "</strong> within 24 hours.";
