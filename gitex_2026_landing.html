@@ -39,7 +39,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     margin: 0; padding: 0;
     overflow-x: hidden !important;
     width: 100% !important; max-width: 100% !important;
-    background-image: url('assets/bg/site_bg.jpg') !important;
+    background-image: url('https://umi-me.com/wp-content/uploads/2026/08/site_bg.jpg') !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
     background-position: center top !important;
@@ -104,7 +104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 
   .umi-slider-track {
-    display: flex; gap: 16px; width: max-content;
+    display: flex; gap: 18px; width: max-content;
     animation: umiAutoSlide 24s linear infinite;
   }
   .umi-slider-track:hover {
@@ -113,20 +113,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   @keyframes umiAutoSlide {
     0% { transform: translateX(0); }
-    100% { transform: translateX(calc(-50% - 8px)); }
+    100% { transform: translateX(calc(-50% - 9px)); }
   }
 
   .umi-slider-card {
-    position: relative; width: 235px; height: 145px; flex-shrink: 0;
-    border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-    border: 1px solid rgba(255,255,255,0.8); transition: all 0.3s ease;
-    cursor: pointer; background: #fbf8fa;
+    position: relative; width: 250px; height: 165px; flex-shrink: 0;
+    border-radius: 18px; overflow: hidden; box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    border: 1px solid rgba(255,255,255,0.9); transition: all 0.3s ease;
+    cursor: pointer; background: #111827;
   }
   @media (max-width: 600px) {
-    .umi-slider-card { width: 195px; height: 125px; }
+    .umi-slider-card { width: 200px; height: 135px; }
   }
   .umi-slider-card:hover {
-    transform: translateY(-4px) scale(1.02); box-shadow: 0 15px 35px rgba(190, 4, 99, 0.22);
+    transform: translateY(-4px) scale(1.02); box-shadow: 0 18px 40px rgba(190, 4, 99, 0.3);
   }
 
   .umi-slider-card img {
@@ -134,22 +134,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .umi-slider-card:hover img { transform: scale(1.08); }
 
+  /* 🌌 ENHANCED GRADIENT OVERLAY FOR CRYSTAL CLEAR TEXT */
   .umi-slider-overlay {
     position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(17, 24, 39, 0.9) 0%, rgba(17, 24, 39, 0) 65%);
-    display: flex; flex-direction: column; justify-content: flex-end; padding: 12px;
-    color: #ffffff;
+    background: linear-gradient(to top, rgba(11, 15, 25, 0.95) 0%, rgba(11, 15, 25, 0.65) 55%, rgba(11, 15, 25, 0) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 14px 12px;
+    color: #ffffff; text-align: left;
   }
 
   .umi-slider-badge {
     align-self: flex-start; background: #be0463;
-    color: #ffffff; padding: 3px 8px; border-radius: 12px; font-weight: 800; font-size: 0.6rem;
-    font-family: 'Orbitron', sans-serif; text-transform: uppercase; margin-bottom: 4px;
+    color: #ffffff; padding: 4px 10px; border-radius: 10px; font-weight: 800; font-size: 0.62rem;
+    font-family: 'Orbitron', sans-serif; text-transform: uppercase; margin-bottom: 6px;
+    box-shadow: 0 4px 12px rgba(190, 4, 99, 0.4); letter-spacing: 0.5px;
   }
 
   .umi-slider-title {
-    font-size: 0.82rem; font-weight: 800; margin: 0; line-height: 1.2;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #ffffff;
+    font-size: 0.88rem; font-weight: 800; margin: 0; line-height: 1.3;
+    color: #ffffff; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    word-break: break-word; white-space: normal;
   }
 
   /* 📊 4. STATS ROW MATCHING SCREENSHOT EXACTLY */
@@ -367,7 +370,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
       <!-- SLIDE ITEMS (DUPLICATED FOR SEAMLESS INFINITE LOOP) -->
       <div class="umi-slider-card" onclick="openLightbox(0)">
-        <img src="assets/gallery/gallery_1.jpg" alt="Custom Technology Pavilion">
+        <img src="https://umi-me.com/wp-content/uploads/2026/08/gallery_1.jpg" alt="Custom Technology Pavilion">
         <div class="umi-slider-overlay">
           <span class="umi-slider-badge">GITEX EXECUTED</span>
           <h4 class="umi-slider-title">Custom Technology Pavilion</h4>
@@ -375,7 +378,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <div class="umi-slider-card" onclick="openLightbox(1)">
-        <img src="assets/gallery/gallery_2.jpg" alt="Curved LED Architecture">
+        <img src="https://umi-me.com/wp-content/uploads/2026/08/gallery_2.jpg" alt="Curved LED Architecture">
         <div class="umi-slider-overlay">
           <span class="umi-slider-badge">GITEX EXECUTED</span>
           <h4 class="umi-slider-title">Curved LED Architecture</h4>
@@ -383,7 +386,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <div class="umi-slider-card" onclick="openLightbox(2)">
-        <img src="assets/gallery/gallery_3.jpg" alt="Double Decker Luxury Stand">
+        <img src="https://umi-me.com/wp-content/uploads/2026/08/gallery_3.jpg" alt="Double Decker Luxury Stand">
         <div class="umi-slider-overlay">
           <span class="umi-slider-badge">GITEX EXECUTED</span>
           <h4 class="umi-slider-title">Double Decker Luxury Stand</h4>
@@ -391,7 +394,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <div class="umi-slider-card" onclick="openLightbox(3)">
-        <img src="assets/gallery/gallery_4.jpg" alt="Government Innovation Hub">
+        <img src="https://umi-me.com/wp-content/uploads/2026/08/gallery_4.jpg" alt="Government Innovation Hub">
         <div class="umi-slider-overlay">
           <span class="umi-slider-badge">GITEX EXECUTED</span>
           <h4 class="umi-slider-title">Government Innovation Hub</h4>
@@ -399,7 +402,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <div class="umi-slider-card" onclick="openLightbox(4)">
-        <img src="assets/gallery/gallery_5.jpg" alt="Custom Woodwork Structure">
+        <img src="https://umi-me.com/wp-content/uploads/2026/08/gallery_5.jpg" alt="Custom Woodwork Structure">
         <div class="umi-slider-overlay">
           <span class="umi-slider-badge">GITEX EXECUTED</span>
           <h4 class="umi-slider-title">Custom Woodwork Structure</h4>
@@ -407,7 +410,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <div class="umi-slider-card" onclick="openLightbox(5)">
-        <img src="assets/gallery/gallery_6.jpg" alt="Interactive Display Wall">
+        <img src="https://umi-me.com/wp-content/uploads/2026/08/gallery_6.jpg" alt="Interactive Display Wall">
         <div class="umi-slider-overlay">
           <span class="umi-slider-badge">GITEX EXECUTED</span>
           <h4 class="umi-slider-title">Interactive Display Wall</h4>
@@ -416,7 +419,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
       <!-- DUPLICATES FOR INFINITE LOOP EFFECT -->
       <div class="umi-slider-card" onclick="openLightbox(0)">
-        <img src="assets/gallery/gallery_1.jpg" alt="Custom Technology Pavilion">
+        <img src="https://umi-me.com/wp-content/uploads/2026/08/gallery_1.jpg" alt="Custom Technology Pavilion">
         <div class="umi-slider-overlay">
           <span class="umi-slider-badge">GITEX EXECUTED</span>
           <h4 class="umi-slider-title">Custom Technology Pavilion</h4>
@@ -424,7 +427,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <div class="umi-slider-card" onclick="openLightbox(1)">
-        <img src="assets/gallery/gallery_2.jpg" alt="Curved LED Architecture">
+        <img src="https://umi-me.com/wp-content/uploads/2026/08/gallery_2.jpg" alt="Curved LED Architecture">
         <div class="umi-slider-overlay">
           <span class="umi-slider-badge">GITEX EXECUTED</span>
           <h4 class="umi-slider-title">Curved LED Architecture</h4>
@@ -432,7 +435,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <div class="umi-slider-card" onclick="openLightbox(2)">
-        <img src="assets/gallery/gallery_3.jpg" alt="Double Decker Luxury Stand">
+        <img src="https://umi-me.com/wp-content/uploads/2026/08/gallery_3.jpg" alt="Double Decker Luxury Stand">
         <div class="umi-slider-overlay">
           <span class="umi-slider-badge">GITEX EXECUTED</span>
           <h4 class="umi-slider-title">Double Decker Luxury Stand</h4>
@@ -440,7 +443,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <div class="umi-slider-card" onclick="openLightbox(3)">
-        <img src="assets/gallery/gallery_4.jpg" alt="Government Innovation Hub">
+        <img src="https://umi-me.com/wp-content/uploads/2026/08/gallery_4.jpg" alt="Government Innovation Hub">
         <div class="umi-slider-overlay">
           <span class="umi-slider-badge">GITEX EXECUTED</span>
           <h4 class="umi-slider-title">Government Innovation Hub</h4>
@@ -692,12 +695,12 @@ function closeSuccessModal() {
 
 // 2. LIGHTBOX CAROUSEL SYSTEM
 var galleryItems = [
-  { src: "assets/gallery/gallery_1.jpg", title: "Custom Technology Pavilion — GITEX Executed Stand" },
-  { src: "assets/gallery/gallery_2.jpg", title: "Curved LED Architecture — DWTC Executed Stand" },
-  { src: "assets/gallery/gallery_3.jpg", title: "Double Decker Luxury Stand — DWTC Pavilion" },
-  { src: "assets/gallery/gallery_4.jpg", title: "Government Innovation Hub — Custom Built Stand" },
-  { src: "assets/gallery/gallery_5.jpg", title: "Custom Woodwork Structure — DWTC Stand" },
-  { src: "assets/gallery/gallery_6.jpg", title: "Interactive Display Wall — GITEX Executed Stand" }
+  { src: "https://umi-me.com/wp-content/uploads/2026/08/gallery_1.jpg", title: "Custom Technology Pavilion — GITEX Executed Stand" },
+  { src: "https://umi-me.com/wp-content/uploads/2026/08/gallery_2.jpg", title: "Curved LED Architecture — DWTC Executed Stand" },
+  { src: "https://umi-me.com/wp-content/uploads/2026/08/gallery_3.jpg", title: "Double Decker Luxury Stand — DWTC Pavilion" },
+  { src: "https://umi-me.com/wp-content/uploads/2026/08/gallery_4.jpg", title: "Government Innovation Hub — Custom Built Stand" },
+  { src: "https://umi-me.com/wp-content/uploads/2026/08/gallery_5.jpg", title: "Custom Woodwork Structure — DWTC Stand" },
+  { src: "https://umi-me.com/wp-content/uploads/2026/08/gallery_6.jpg", title: "Interactive Display Wall — GITEX Executed Stand" }
 ];
 
 var currentIndex = 0;
