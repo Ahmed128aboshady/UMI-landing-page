@@ -369,15 +369,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .umi-form-grid-2 { grid-template-columns: 1fr; }
   }
 
-  /* 🔴 SUBMIT BUTTON MATCHING SCREENSHOT EXACTLY */
+  
+  /* 🔴 SUBMIT BUTTON MATCHING SCREENSHOT EXACTLY & PERFECT MOBILE RESPONSIVE FIX */
   .umi-btn-submit {
     background: linear-gradient(135deg, #be0463 0%, #800040 100%);
-    color: #ffffff; border: none;
-    padding: 16px 24px; border-radius: 35px; font-weight: 900; font-size: 0.95rem;
+    color: #ffffff !important; border: none;
+    padding: 15px 18px !important; border-radius: 35px; font-weight: 900;
+    font-size: clamp(0.78rem, 3.4vw, 0.95rem) !important;
     cursor: pointer; box-shadow: 0 10px 30px rgba(190, 4, 99, 0.4); transition: all 0.3s ease;
-    text-transform: uppercase; letter-spacing: 0.8px; width: 100%; margin-top: 8px;
-    display: flex; align-items: center; justify-content: center; min-height: 52px;
+    text-transform: uppercase; letter-spacing: 0.5px; width: 100% !important; max-width: 100% !important;
+    margin-top: 8px; display: flex; align-items: center; justify-content: center; min-height: 50px;
+    white-space: normal !important; word-break: break-word !important; text-align: center !important;
+    box-sizing: border-box !important; overflow: hidden !important;
   }
+  @media (max-width: 600px) {
+    .umi-btn-submit {
+      padding: 14px 12px !important;
+      font-size: 0.8rem !important;
+      letter-spacing: 0.3px !important;
+      min-height: 48px !important;
+    }
+  }
+
   .umi-btn-submit:hover {
     transform: translateY(-2px); box-shadow: 0 15px 40px rgba(190, 4, 99, 0.55);
   }
@@ -701,7 +714,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
 
       <button type="submit" id="formSubmitBtn" class="umi-btn-submit">
-        Submit Request for Free 3D Proposal
+        Request Free 3D Proposal
       </button>
 
     </form>
